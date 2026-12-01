@@ -259,6 +259,7 @@ export function getMapsUrl(r: Restaurant) {
   return `https://google.com{encodeURIComponent(query)}`
 }
 
+
 // 計算與飯店的直線距離（公尺）
 export function distanceFromHotel({ lat, lng }: Coords) {
   const toRad = (d: number) => (d * Math.PI) / 180
