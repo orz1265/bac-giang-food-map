@@ -45,8 +45,8 @@ export type CategoryFilter = (typeof CATEGORIES)[number]
 export const HOTEL = {
   name: 'Zen Central Hotel Bac Giang',
   address: 'No. 205 Nguyễn Thị Minh Khai, Bắc Giang',
-  lat: 21.28169391924244, 
-  lng: 106.2098095287936,
+  lat: 21.283691, 
+  lng: 106.207412,
 }
 
 export const restaurants: Restaurant[] = [
