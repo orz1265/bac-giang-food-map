@@ -76,6 +76,8 @@ export function RestaurantCard({ restaurant: r, active, onSelect }: RestaurantCa
       <div className="mt-3 flex justify-end">
      <a
        href={getMapsUrl(r)}
+       target="_blank"
+       rel="noopener noreferrer"
        className="relative z-10 inline-flex items-center gap-1 rounded-full border border-foreground/15 bg-background px-3 py-1.5 text-xs font-bold transition-colors hover:border-primary hover:text-primary"
      >
        {'📍 Google 導航'}
