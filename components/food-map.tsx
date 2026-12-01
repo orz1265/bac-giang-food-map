@@ -15,19 +15,18 @@ type FoodMapProps = {
   onSelect: (id: string) => void
 }
 
-const LAT_OFFSET = -0.0004
-const LNG_OFFSET = -0.0005
-
 function pinIcon(emoji: string, variant: 'default' | 'active' | 'hotel') {
   const cls = variant === 'active' ? 'is-active' : variant === 'hotel' ? 'is-hotel' : ''
   return L.divIcon({
     className: 'food-pin-wrap',
     html: `<div class="food-pin ${cls}"><span>${emoji}</span></div>`,
-    iconSize:,
-    iconAnchor:,
-    popupAnchor: [0, -46],
+    iconSize: L.point(38, 38),
+    iconAnchor: L.point(19, 46),
+    popupAnchor: L.point(0, -46),
   })
 }
+
+
 
 function FlyController({
   selection,
@@ -45,6 +44,7 @@ function FlyController({
   useEffect(() => {
     if (!selection || handledNonce.current === selection.nonce) return
     const target = restaurants.find((r) => r.id === selection.id)
+    // Coordinates may still be geocoding; this effect reruns when they arrive.
     if (!target?.geo.coords) return
     handledNonce.current = selection.nonce
 
@@ -53,7 +53,7 @@ function FlyController({
     const openPopup = () => markerRefs.current[target.id]?.openPopup()
     pendingOpen.current = openPopup
     map.once('moveend', openPopup)
-    map.flyTo([target.geo.coords.lat + LAT_OFFSET, target.geo.coords.lng + LNG_OFFSET], 17, { duration: 1.1 })
+    map.flyTo([target.geo.coords.lat, target.geo.coords.lng], 17, { duration: 1.1 })
   }, [selection, restaurants, map, markerRefs])
 
   return null
@@ -65,19 +65,20 @@ export default function FoodMap({ restaurants, selection, onSelect }: FoodMapPro
 
   return (
     <MapContainer
-      center={[HOTEL.lat + LAT_OFFSET, HOTEL.lng + LNG_OFFSET]}
+      center={[HOTEL.lat, HOTEL.lng]}
       zoom={15}
       zoomControl={false}
       className="h-full w-full"
       aria-label="北江美食互動地圖"
     >
+      {/* CARTO Positron 目前需要 API Key，改用免費 OSM 圖層，並在 globals.css 以灰階濾鏡做出 Positron 般的淡雅風格 */}
       <TileLayer
-        attribution='&copy; OpenStreetMap'
-        url="https://openstreetmap.org{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         maxZoom={19}
       />
 
-      <Marker position={[HOTEL.lat + LAT_OFFSET, HOTEL.lng + LNG_OFFSET]} icon={hotelIcon} zIndexOffset={-100}>
+      <Marker position={[HOTEL.lat, HOTEL.lng]} icon={hotelIcon} zIndexOffset={-100}>
         <Popup>
           <div className="m-0 text-sm font-bold">{'🏨 我們住這裡'}</div>
           <div className="m-0 mt-1 text-xs text-muted-foreground">{HOTEL.name}</div>
@@ -90,7 +91,7 @@ export default function FoodMap({ restaurants, selection, onSelect }: FoodMapPro
         return (
         <Marker
           key={r.id}
-          position={[r.geo.coords.lat + LAT_OFFSET, r.geo.coords.lng + LNG_OFFSET]}
+          position={[r.geo.coords.lat, r.geo.coords.lng]}
           icon={pinIcon(r.emoji, selection?.id === r.id ? 'active' : 'default')}
           zIndexOffset={selection?.id === r.id ? 1000 : 0}
           ref={(m) => {
@@ -111,14 +112,15 @@ export default function FoodMap({ restaurants, selection, onSelect }: FoodMapPro
                 {r.mustOrder.join('、')}
               </div>
               <div className="m-0 text-xs leading-relaxed">{`💬 ${r.review}`}</div>
-              <a
-                href={getMapsUrl(r)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-bold !text-primary-foreground no-underline"
-              >
-                {'📍 Google 導航'}
-              </a>
+           <a
+             href={getMapsUrl(r)}
+             target="_blank"
+             rel="noopener noreferrer"
+             className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-bold !text-primary-foreground no-underline"
+           >
+             {'📍 Google 導航'}
+           </a>
+
             </div>
           </Popup>
         </Marker>
