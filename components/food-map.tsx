@@ -72,11 +72,11 @@ export default function FoodMap({ restaurants, selection, onSelect }: FoodMapPro
       aria-label="北江美食互動地圖"
     >
       {/* CARTO Positron 目前需要 API Key，改用免費 OSM 圖層，並在 globals.css 以灰階濾鏡做出 Positron 般的淡雅風格 */}
-      <TileLayer
-        attribution='&copy; OpenStreetMap'
-        url={'https://openstreetmap.org' + '{z}/{x}/{y}.png'}
-        maxZoom={19}
-      />
+   <TileLayer
+     attribution='&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
+     url="https://openstreetmap.org{z}/{x}/{y}.png"
+     maxZoom={19}
+   />
 
       <Marker position={[HOTEL.lat, HOTEL.lng]} icon={hotelIcon} zIndexOffset={-100}>
         <Popup>
