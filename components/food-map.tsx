@@ -15,7 +15,6 @@ type FoodMapProps = {
   onSelect: (id: string) => void
 }
 
-// 圖資微調補償（修正 Google 座標與 OpenStreetMap 在北江當地的圖資偏移）
 const LAT_OFFSET = -0.0004
 const LNG_OFFSET = -0.0005
 
@@ -24,9 +23,9 @@ function pinIcon(emoji: string, variant: 'default' | 'active' | 'hotel') {
   return L.divIcon({
     className: 'food-pin-wrap',
     html: `<div class="food-pin ${cls}"><span>${emoji}</span></div>`,
-    iconSize: L.point(38, 38),
-    iconAnchor: L.point(19, 46),
-    popupAnchor: L.point(0, -46),
+    iconSize:,
+    iconAnchor:,
+    popupAnchor: [0, -46],
   })
 }
 
@@ -54,11 +53,7 @@ function FlyController({
     const openPopup = () => markerRefs.current[target.id]?.openPopup()
     pendingOpen.current = openPopup
     map.once('moveend', openPopup)
-    map.flyTo(
-      L.latLng(target.geo.coords.lat + LAT_OFFSET, target.geo.coords.lng + LNG_OFFSET),
-      17,
-      { duration: 1.1 }
-    )
+    map.flyTo([target.geo.coords.lat + LAT_OFFSET, target.geo.coords.lng + LNG_OFFSET], 17, { duration: 1.1 })
   }, [selection, restaurants, map, markerRefs])
 
   return null
@@ -67,11 +62,10 @@ function FlyController({
 export default function FoodMap({ restaurants, selection, onSelect }: FoodMapProps) {
   const markerRefs = useRef<Record<string, L.Marker | null>>({})
   const hotelIcon = useMemo(() => pinIcon('🏨', 'hotel'), [])
-  const tileUrl = 'https://openstreetmap.org' + '{z}/{x}/{y}.png'
 
   return (
     <MapContainer
-      center={L.latLng(HOTEL.lat + LAT_OFFSET, HOTEL.lng + LNG_OFFSET)}
+      center={[HOTEL.lat + LAT_OFFSET, HOTEL.lng + LNG_OFFSET]}
       zoom={15}
       zoomControl={false}
       className="h-full w-full"
@@ -79,15 +73,11 @@ export default function FoodMap({ restaurants, selection, onSelect }: FoodMapPro
     >
       <TileLayer
         attribution='&copy; OpenStreetMap'
-        url={tileUrl}
+        url="https://openstreetmap.org{z}/{x}/{y}.png"
         maxZoom={19}
       />
 
-      <Marker
-        position={L.latLng(HOTEL.lat + LAT_OFFSET, HOTEL.lng + LNG_OFFSET)}
-        icon={hotelIcon}
-        zIndexOffset={-100}
-      >
+      <Marker position={[HOTEL.lat + LAT_OFFSET, HOTEL.lng + LNG_OFFSET]} icon={hotelIcon} zIndexOffset={-100}>
         <Popup>
           <div className="m-0 text-sm font-bold">{'🏨 我們住這裡'}</div>
           <div className="m-0 mt-1 text-xs text-muted-foreground">{HOTEL.name}</div>
@@ -98,40 +88,40 @@ export default function FoodMap({ restaurants, selection, onSelect }: FoodMapPro
       {restaurants.map((r) => {
         if (!r.geo.coords) return null
         return (
-          <Marker
-            key={r.id}
-            position={L.latLng(r.geo.coords.lat + LAT_OFFSET, r.geo.coords.lng + LNG_OFFSET)}
-            icon={pinIcon(r.emoji, selection?.id === r.id ? 'active' : 'default')}
-            zIndexOffset={selection?.id === r.id ? 1000 : 0}
-            ref={(m) => {
-              markerRefs.current[r.id] = m
-            }}
-            eventHandlers={{ click: () => onSelect(r.id) }}
-          >
-            <Popup minWidth={220} maxWidth={260}>
-              <div className="flex flex-col gap-2">
-                <div>
-                  <div className="m-0 text-base leading-snug font-bold">{r.name}</div>
-                  <div className="m-0 text-xs text-muted-foreground">
-                    {r.nameZh}・{r.avgCost}
-                  </div>
+        <Marker
+          key={r.id}
+          position={[r.geo.coords.lat + LAT_OFFSET, r.geo.coords.lng + LNG_OFFSET]}
+          icon={pinIcon(r.emoji, selection?.id === r.id ? 'active' : 'default')}
+          zIndexOffset={selection?.id === r.id ? 1000 : 0}
+          ref={(m) => {
+            markerRefs.current[r.id] = m
+          }}
+          eventHandlers={{ click: () => onSelect(r.id) }}
+        >
+          <Popup minWidth={220} maxWidth={260}>
+            <div className="flex flex-col gap-2">
+              <div>
+                <div className="m-0 text-base leading-snug font-bold">{r.name}</div>
+                <div className="m-0 text-xs text-muted-foreground">
+                  {r.nameZh}・{r.avgCost}
                 </div>
-                <div className="m-0 rounded-lg bg-highlight px-2 py-1.5 text-xs leading-relaxed text-highlight-foreground">
-                  <span className="font-bold">{'必點｜'}</span>
-                  {r.mustOrder.join('、')}
-                </div>
-                <div className="m-0 text-xs leading-relaxed">{`💬 ${r.review}`}</div>
-                <a
-                  href={getMapsUrl(r)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-bold !text-primary-foreground no-underline"
-                >
-                  {'📍 Google 導航'}
-                </a>
               </div>
-            </Popup>
-          </Marker>
+              <div className="m-0 rounded-lg bg-highlight px-2 py-1.5 text-xs leading-relaxed text-highlight-foreground">
+                <span className="font-bold">{'必點｜'}</span>
+                {r.mustOrder.join('、')}
+              </div>
+              <div className="m-0 text-xs leading-relaxed">{`💬 ${r.review}`}</div>
+              <a
+                href={getMapsUrl(r)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-bold !text-primary-foreground no-underline"
+              >
+                {'📍 Google 導航'}
+              </a>
+            </div>
+          </Popup>
+        </Marker>
         )
       })}
 
