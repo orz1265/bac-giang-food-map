@@ -16,8 +16,8 @@
 // 分類標籤（一間店可以同時屬於多個分類）
 export type Category = '正餐' | '咖啡甜點' | '宵夜' | '高CP值'
 
-// 價位：₫ = 人均 ≤ 80K 越南盾、₫₫ = 80K~200K、₫₫₫ = 200K 以上
-export type Price = '₫' | '₫₫' | '₫₫₫'
+// 價位：$ = 人均 ≤ 80K 越南盾、$$ = 80K~200K、$$$ = 200K 以上
+export type Price = '$' | '$$' | '$$$'
 
 export type Restaurant = {
   id: string // 唯一代號（英文或數字，不可重複）
@@ -58,7 +58,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🍛',
     area: '北江・飯店周邊',
     address: '191 Đ. Nguyên Hồng, Bắc Giang, Bắc Ninh, 越南',  
-    price: '₫₫',
+    price: '$$',
     avgCost: '人均 80K~200K',
     categories: ['正餐', '高CP值'],
     mustOrder: ['蛋包飯'],
@@ -73,7 +73,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🍜',
     area: '北江・飯店周邊',
     address: '91 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南', 
-    price: '₫',
+    price: '$',
     avgCost: '人均 45K~60K',
     categories: ['正餐', '宵夜', '高CP值'],
     mustOrder: ['河粉', '炒麵', '炒河粉'],
@@ -88,7 +88,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🐟',
     area: '北江・飯店周邊',
     address: '220 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南', // 
-    price: '₫',
+    price: '$',
     avgCost: '人均 45K~55K',
     categories: ['正餐', '高CP值'],
     mustOrder: ['炸魚米苔目'],
@@ -103,7 +103,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🍲',
     area: '北江・3/2 廣場',
     address: '39 Thân Cảnh Vân, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫',
+    price: '$',
     avgCost: '人均 40K~120K',
     categories: ['正餐', '宵夜'],
     mustOrder: ['牛肉河粉', '大骨河粉'],
@@ -118,7 +118,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🍱',
     area: '北江・市中心',
     address: '110 Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫₫',
+    price: '$$',
     avgCost: '人均 150K~250K',
     categories: ['正餐'],
     mustOrder: ['玉子燒', '豬排定食', '蕎麥麵', '海鮮茶碗蒸'],
@@ -133,7 +133,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🍚',
     area: '北江・飯店周邊',
     address: '52 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫₫',
+    price: '$$',
     avgCost: '人均 150K~220K',
     categories: ['正餐'],
     mustOrder: ['花椰菜炒牛肉', '筍絲炒牛肉', '煎蛋', '番茄豆腐', '蒜蓉空心菜'],
@@ -148,7 +148,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🥩',
     area: '北江・市中心',
     address: '6 Giáp Lễ, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫₫₫',
+    price: '$$$',
     avgCost: '人均 200K~250K',
     categories: ['正餐'],
     mustOrder: ['黑胡椒鐵板牛柳（附炸饅頭）', '炸玉米', '炒飯', '牛肉火鍋（小份就夠）'],
@@ -163,7 +163,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🍢',
     area: '北江・市中心',
     address: '265 Nguyễn Thị Lưu, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫₫₫',
+    price: '$$$',
     avgCost: '人均 250K~350K',
     categories: ['正餐', '宵夜'],
     mustOrder: ['各式烤肉', '法國麵包', '炸肉捲'],
@@ -178,7 +178,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🥓',
     area: '北江・市中心',
     address: '211 Nguyễn Thị Lưu, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫₫₫',
+    price: '$$$',
     avgCost: '人均 300K~400K',
     categories: ['正餐', '宵夜'],
     mustOrder: ['石鍋拌飯', '起司玉米', '各式烤肉'],
@@ -195,7 +195,7 @@ export const restaurants: Restaurant[] = [
     emoji: '☕',
     area: '北江・飯店周邊',
     address: 'Nhà 5B Chung cư Quang Minh, 268 Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南', //
-    price: '₫',
+    price: '$',
     avgCost: '人均 45K~110K',
     categories: ['咖啡甜點', '正餐', '高CP值'],
     mustOrder: ['椰子咖啡', '優格奶昔', '冰沙', '牛肉河粉', '雞肉河粉'],
@@ -210,7 +210,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🍑',
     area: '北江・飯店周邊',
     address: '76J4+7X2, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫',
+    price: '$',
     avgCost: '人均 45K~55K',
     categories: ['咖啡甜點'],
     mustOrder: ['蜜桃果茶', '椰子咖啡', 'Oreo 冰沙'],
@@ -225,7 +225,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🧋',
     area: '北江・市中心',
     address: '171 Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫',
+    price: '$',
     avgCost: '人均 45K~60K',
     categories: ['咖啡甜點', '高CP值'],
     mustOrder: ['無糖綠茶 + 珍珠仙草'],
@@ -240,7 +240,7 @@ export const restaurants: Restaurant[] = [
     emoji: '🥤',
     area: '北江・市中心',
     address: '76M6+X2P, Hoàng Quốc Việt, Bắc Giang, Bắc Ninh, 越南',
-    price: '₫',
+    price: '$',
     avgCost: '人均 45K~60K',
     categories: ['咖啡甜點'],
     mustOrder: ['奶茶（加小芋圓配料）'],
