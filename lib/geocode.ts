@@ -23,7 +23,7 @@ export type LocatedRestaurant = Restaurant & { geo: GeoEntry }
 type GeoCache = Record<string, Coords | null>
 
 function manualCoords(r: Restaurant): Coords | null {
-  return r.lat != null && r.lng != null ? { lat: r.lat - 0.0004, lng: r.lng - 0.0005 } : null
+  return r.lat != null && r.lng != null ? { lat: r.lat, lng: r.lng } : null
 }
 
 function readCache(): GeoCache {
