@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-tc), ui-sans-serif, system-ui, sans-serif;
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.982 0.006 80);
+  --foreground: oklch(0.22 0.012 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.012 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.012 60);
+  --primary: oklch(0.6 0.17 38);
+  --primary-foreground: oklch(0.99 0.005 80);
+  --secondary: oklch(0.95 0.01 75);
+  --secondary-foreground: oklch(0.3 0.015 60);
+  --muted: oklch(0.95 0.01 75);
+  --muted-foreground: oklch(0.5 0.015 60);
+  --accent: oklch(0.95 0.03 60);
+  --accent-foreground: oklch(0.4 0.12 38);
+  --highlight: oklch(0.94 0.08 92);
+  --highlight-foreground: oklch(0.35 0.07 70);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.01 75);
+  --input: oklch(0.91 0.01 75);
+  --ring: oklch(0.6 0.17 38);
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* 地圖圖釘樣式 */
+.food-pin-wrap {
+  background: transparent;
+  border: none;
+}
+.food-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  line-height: 1;
+  background: var(--card);
+  border: 2px solid var(--card);
+  border-radius: 999px 999px 999px 4px;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 12px oklch(0.22 0.012 60 / 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.food-pin > span {
+  transform: rotate(45deg);
+}
+.food-pin.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: rotate(-45deg) scale(1.2);
+}
+.food-pin.is-hotel {
+  background: var(--foreground);
+  border-color: var(--foreground);
+}
+
+/* 彈出視窗樣式 */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 10px 30px oklch(0.22 0.012 60 / 0.18);
+  padding: 0;
+}
+.leaflet-popup-content {
+  margin: 14px 16px;
+  font-family: var(--font-noto-sans-tc), system-ui, sans-serif;
+  color: var(--foreground);
+}
+.leaflet-container {
+  font-family: var(--font-noto-sans-tc), system-ui, sans-serif;
+  background: oklch(0.96 0.005 80);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+}
+
+/* Positron 風格：把 OSM 圖層調成淡雅灰階 */
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.82) brightness(1.08);
+}

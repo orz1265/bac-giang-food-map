@@ -1,0 +1,272 @@
+// =============================================================
+//  北江美食地圖｜餐廳資料
+//  資料來源：越南北江 Zen Hotel 周邊導覽
+//  -------------------------------------------------------------
+//  ✏️ 新增店家方式：
+//    1. 複製下方任一個 { ... } 區塊，貼到 restaurants 陣列最後面
+//    2. 修改 id（不可重複）、店名、address（完整地址）等欄位
+//    3. 座標有兩種寫法：
+//       ・lat: null, lng: null → 網頁載入時自動用 address 查詢座標
+//         （OpenStreetMap Nominatim，查到後會存在瀏覽器快取，下次秒開）
+//       ・lat: 21.28, lng: 106.20 → 手動指定座標，優先使用、不會再查詢
+//         （Google 地圖對店家按右鍵 → 點第一行數字即可複製「緯度, 經度」）
+//    4. 修改 address 後會自動重新查詢（快取是依地址文字儲存的）
+// =============================================================
+
+// 分類標籤（一間店可以同時屬於多個分類）
+export type Category = '正餐' | '咖啡甜點' | '宵夜' | '高CP值'
+
+// 價位：₫ = 人均 ≤ 80K 越南盾、₫₫ = 80K~200K、₫₫₫ = 200K 以上
+export type Price = '₫' | '₫₫' | '₫₫₫'
+
+export type Restaurant = {
+  id: string // 唯一代號（英文或數字，不可重複）
+  name: string // 店名（越南原文，方便現場對照招牌）
+  nameZh: string // 中文說明（料理類型）
+  emoji: string // 卡片與地圖圖釘顯示的 Emoji
+  area: string // 地區標籤
+  address: string // 完整地址（越南文，用來自動查詢地圖座標）
+  price: Price // 價位
+  avgCost: string // 人均消費（越南盾 K = 千）
+  categories: Category[] // 分類，可多選
+  mustOrder: string[] // 必點推薦
+  review: string // 脆友短評
+  lat: number | null // 緯度（null = 依地址自動查詢）
+  lng: number | null // 經度（null = 依地址自動查詢）
+  mapsQuery?: string // （選填）Google 導航搜尋關鍵字，沒填就用店名 + Bắc Giang
+}
+
+export type Coords = { lat: number; lng: number }
+
+export const CATEGORIES = ['全部', '正餐', '咖啡甜點', '宵夜', '高CP值'] as const
+export type CategoryFilter = (typeof CATEGORIES)[number]
+
+// 住宿飯店（地圖上的出發點，不會出現在美食清單中）
+export const HOTEL = {
+  name: 'Zen Central Hotel Bac Giang',
+  address: 'No. 205 Nguyễn Thị Minh Khai, Bắc Giang',
+  lat: 21.28169391924244, 
+  lng: 106.2098095287936,
+}
+
+export const restaurants: Restaurant[] = [
+  // ───────── 正餐 ─────────
+  {
+    id: 'moan-thai',
+    name: 'Moan Thái - Quán Thái bình dân',
+    nameZh: '平價泰式料理',
+    emoji: '🍛',
+    area: '北江・飯店周邊',
+    address: '191 Đ. Nguyên Hồng, Bắc Giang, Bắc Ninh, 越南',  
+    price: '₫₫',
+    avgCost: '人均 80K~200K',
+    categories: ['正餐', '高CP值'],
+    mustOrder: ['蛋包飯'],
+    review: '一個人也能吃！還送免費蝦餅，蛋包飯不太泰式但味道很不錯。',
+    lat: 21.28233564137755, 
+    lng: 106.20870762960094,
+  },
+  {
+    id: 'pho-co',
+    name: 'Phở cồ',
+    nameZh: '在地河粉小吃店',
+    emoji: '🍜',
+    area: '北江・飯店周邊',
+    address: '91 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南', 
+    price: '₫',
+    avgCost: '人均 45K~60K',
+    categories: ['正餐', '宵夜', '高CP值'],
+    mustOrder: ['河粉', '炒麵', '炒河粉'],
+    review: '道地 Local 小吃店，便宜又大碗，懶得想吃什麼就來這。',
+    lat: 21.284576272101454, 
+    lng: 106.20818758373711,
+  },
+  {
+    id: 'banh-canh-ut95',
+    name: 'BÁNH CANH CÁ LÓC NIÊU ĐẤT ÚT95',
+    nameZh: '砂鍋海鮮米苔目',
+    emoji: '🐟',
+    area: '北江・飯店周邊',
+    address: '220 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南', // 
+    price: '₫',
+    avgCost: '人均 45K~55K',
+    categories: ['正餐', '高CP值'],
+    mustOrder: ['炸魚米苔目'],
+    review: '砂鍋上桌熱騰騰，湯頭鮮甜；份量偏小，食量大的建議加點。',
+    lat: 21.28120566041782, 
+    lng: 106.2092223466172,
+  },
+  {
+    id: 'pho-thin',
+    name: 'PHỞ THÌN & Phở Gà Quảng Trường',
+    nameZh: '連鎖河粉店',
+    emoji: '🍲',
+    area: '北江・3/2 廣場',
+    address: '39 Thân Cảnh Vân, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫',
+    avgCost: '人均 40K~120K',
+    categories: ['正餐', '宵夜'],
+    mustOrder: ['牛肉河粉', '大骨河粉'],
+    review: '知名連鎖河粉，品質穩定不踩雷，大骨河粉湯頭超濃。',
+    lat: 21.280671923394927, 
+    lng: 106.20621423335744,
+  },
+  {
+    id: 'yokozuna',
+    name: 'Nhà hàng Nhật bản Yokozuna',
+    nameZh: '日式料理',
+    emoji: '🍱',
+    area: '北江・市中心',
+    address: '110 Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫₫',
+    avgCost: '人均 150K~250K',
+    categories: ['正餐'],
+    mustOrder: ['玉子燒', '豬排定食', '蕎麥麵', '海鮮茶碗蒸'],
+    review: '想家時的救星！以定食計價很實惠，單點生食或壽司會比較貴。',
+    lat: 21.278992371362083, 
+    lng: 106.20502333259817,
+  },
+  {
+    id: 'com-nieu-37',
+    name: 'Cơm Niêu 37',
+    nameZh: '越式家常菜',
+    emoji: '🍚',
+    area: '北江・飯店周邊',
+    address: '52 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫₫',
+    avgCost: '人均 150K~220K',
+    categories: ['正餐'],
+    mustOrder: ['花椰菜炒牛肉', '筍絲炒牛肉', '煎蛋', '番茄豆腐', '蒜蓉空心菜'],
+    review: '像在家吃飯的感覺，菜色多樣，建議兩人以上一起點菜分食。',
+    lat: 21.28506012916446, 
+    lng: 106.20769103281103,
+  },
+  {
+    id: 'bo-an-nam',
+    name: 'Bò An Nam - Tươi Ngon Tròn Vị',
+    nameZh: '牛肉料理・越式火鍋',
+    emoji: '🥩',
+    area: '北江・市中心',
+    address: '6 Giáp Lễ, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫₫₫',
+    avgCost: '人均 200K~250K',
+    categories: ['正餐'],
+    mustOrder: ['黑胡椒鐵板牛柳（附炸饅頭）', '炸玉米', '炒飯', '牛肉火鍋（小份就夠）'],
+    review: '鐵板牛柳配炸饅頭是靈魂！建議兩人以上用餐，火鍋點小份就很夠。',
+    lat: 21.280081549723334, 
+    lng: 106.20975096939604,
+  },
+  {
+    id: 'lau-nuong-kinh-bac',
+    name: 'Lẩu Nướng Kinh Bắc',
+    nameZh: '單點燒烤',
+    emoji: '🍢',
+    area: '北江・市中心',
+    address: '265 Nguyễn Thị Lưu, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫₫₫',
+    avgCost: '人均 250K~350K',
+    categories: ['正餐', '宵夜'],
+    mustOrder: ['各式烤肉', '法國麵包', '炸肉捲'],
+    review: '適合三人以上聚餐。想吃更好的燒烤可以去北寧（500 串燒、Meat Plus）。',
+    lat: 21.283154934248618, 
+    lng: 106.20164868602691,
+  },
+  {
+    id: 'eco-korea',
+    name: 'ECO KOREA 1980s BBQ - TP Bắc Giang',
+    nameZh: '韓式燒肉吃到飽',
+    emoji: '🥓',
+    area: '北江・市中心',
+    address: '211 Nguyễn Thị Lưu, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫₫₫',
+    avgCost: '人均 300K~400K',
+    categories: ['正餐', '宵夜'],
+    mustOrder: ['石鍋拌飯', '起司玉米', '各式烤肉'],
+    review: '吃到飽很適合團體聚餐，起司玉米必點！建議三人以上一起去。',
+    lat: 21.282018121472838, 
+    lng: 106.20120195609803,
+  },
+
+  // ───────── 咖啡甜點・飲料 ─────────
+  {
+    id: 'limba',
+    name: 'Cà Phê Limba',
+    nameZh: '咖啡廳（也有河粉）',
+    emoji: '☕',
+    area: '北江・飯店周邊',
+    address: 'Nhà 5B Chung cư Quang Minh, 268 Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南', //
+    price: '₫',
+    avgCost: '人均 45K~110K',
+    categories: ['咖啡甜點', '正餐', '高CP值'],
+    mustOrder: ['椰子咖啡', '優格奶昔', '冰沙', '牛肉河粉', '雞肉河粉'],
+    review: '門口有鯉魚池, 喝飲料或吃河粉都可以，一店兩用！',
+    lat: 21.281419669051203, 
+    lng: 106.20862851248945,
+  },
+  {
+    id: 'mt-86',
+    name: 'MT 86',
+    nameZh: '精緻咖啡廳',
+    emoji: '🍑',
+    area: '北江・飯店周邊',
+    address: '76J4+7X2, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫',
+    avgCost: '人均 45K~55K',
+    categories: ['咖啡甜點'],
+    mustOrder: ['蜜桃果茶', '椰子咖啡', 'Oreo 冰沙'],
+    review: '離飯店很近，飲料比 Limba 更精緻，蜜桃果茶很好喝。',
+    lat: 21.28073264231988, 
+    lng: 106.20776453520693,
+  },
+  {
+    id: 'dingtea',
+    name: 'DingTea',
+    nameZh: '台式手搖飲',
+    emoji: '🧋',
+    area: '北江・市中心',
+    address: '171 Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫',
+    avgCost: '人均 45K~60K',
+    categories: ['咖啡甜點', '高CP值'],
+    mustOrder: ['無糖綠茶 + 珍珠仙草'],
+    review: '有純茶、可無糖！加珍珠仙草味道超正宗，台灣胃的解藥。',
+    lat: 21.280755209709678, 
+    lng: 106.20648005479534,
+  },
+  {
+    id: 'la-tra',
+    name: 'Là Trà Bắc Giang',
+    nameZh: '越式奶茶店',
+    emoji: '🥤',
+    area: '北江・市中心',
+    address: '76M6+X2P, Hoàng Quốc Việt, Bắc Giang, Bắc Ninh, 越南',
+    price: '₫',
+    avgCost: '人均 45K~60K',
+    categories: ['咖啡甜點'],
+    mustOrder: ['奶茶（加小芋圓配料）'],
+    review: '沒有純茶，主打奶茶、水果茶和冰滴茶，配料像小芋圓很特別。',
+    lat: 21.2850968411788, 
+    lng: 106.21078606959138,
+  },
+]
+
+// 產生 Google 地圖導航連結
+export function getMapsUrl(r: Restaurant) {
+  const query = r.mapsQuery ?? `₫{r.name} Bắc Giang`
+  return `https://www.google.com/maps/search/?api=1&query=₫{encodeURIComponent(query)}`
+}
+
+// 計算與飯店的直線距離（公尺）
+export function distanceFromHotel({ lat, lng }: Coords) {
+  const toRad = (d: number) => (d * Math.PI) / 180
+  const R = 6371000
+  const dLat = toRad(lat - HOTEL.lat)
+  const dLng = toRad(lng - HOTEL.lng)
+  const a =
+    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(HOTEL.lat)) * Math.cos(toRad(lat)) * Math.sin(dLng / 2) ** 2
+  return Math.round(2 * R * Math.asin(Math.sqrt(a)))
+}
+
+export function formatDistance(m: number) {
+  return m < 1000 ? `₫{Math.round(m / 10) * 10}m` : `₫{(m / 1000).toFixed(1)}km`
+}
