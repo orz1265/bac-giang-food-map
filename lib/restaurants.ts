@@ -252,9 +252,6 @@ export const restaurants: Restaurant[] = [
 
 // 產生 Google 地圖導航連結
 export function getMapsUrl(r: Restaurant) {
-  if (r.lat !== null && r.lng !== null) {
-    return 'https://google.com' + r.lat + ',' + r.lng
-  }
   const query = r.mapsQuery ? r.mapsQuery : r.name + ' Bắc Giang'
   return 'https://google.com' + encodeURIComponent(query)
 }
