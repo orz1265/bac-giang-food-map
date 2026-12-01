@@ -20,11 +20,12 @@ function pinIcon(emoji: string, variant: 'default' | 'active' | 'hotel') {
   return L.divIcon({
     className: 'food-pin-wrap',
     html: `<div class="food-pin ${cls}"><span>${emoji}</span></div>`,
-    iconSize: [38, 38],
-    iconAnchor: [19, 38],
-    popupAnchor: [0, -38],,
+    iconSize: L.point(38, 38),
+    iconAnchor: L.point(19, 38),
+    popupAnchor: L.point(0, -38),
   })
 }
+
 
 
 function FlyController({
