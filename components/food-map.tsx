@@ -21,8 +21,8 @@ function pinIcon(emoji: string, variant: 'default' | 'active' | 'hotel') {
     className: 'food-pin-wrap',
     html: `<div class="food-pin ${cls}"><span>${emoji}</span></div>`,
     iconSize: L.point(38, 38),
-    iconAnchor: L.point(19, 38),
-    popupAnchor: L.point(0, -38),
+    iconAnchor: L.point(19, 46),
+    popupAnchor: L.point(0, -46),
   })
 }
 
