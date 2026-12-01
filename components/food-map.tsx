@@ -110,14 +110,13 @@ export default function FoodMap({ restaurants, selection, onSelect }: FoodMapPro
                 {r.mustOrder.join('、')}
               </div>
               <div className="m-0 text-xs leading-relaxed">{`💬 ${r.review}`}</div>
-              <a
-                href={getMapsUrl(r)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-bold !text-primary-foreground no-underline"
-              >
-                {'📍 Google 導航'}
-              </a>
+           <a
+             href={getMapsUrl(r)}
+             className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-bold !text-primary-foreground no-underline"
+           >
+             {'📍 Google 導航'}
+           </a>
+
             </div>
           </Popup>
         </Marker>
