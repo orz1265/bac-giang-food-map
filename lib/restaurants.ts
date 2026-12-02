@@ -65,6 +65,7 @@ export const restaurants: Restaurant[] = [
     review: '一個人也能吃！還送免費蝦餅，蛋包飯不太泰式但味道很不錯。',
     lat: 21.282117, 
     lng: 106.208235,
+    mapsUrl: 'https://maps.app.goo.gl/4kDUhUaUHUxTjZRt5', // 👈 直接貼上分享連結！
   },
   {
     id: 'pho-co',
@@ -80,6 +81,7 @@ export const restaurants: Restaurant[] = [
     review: '道地 Local 小吃店，便宜又大碗，懶得想吃什麼就來這。',
     lat: 21.284316, 
     lng: 106.207634,
+    mapsUrl: 'https://maps.app.goo.gl/4S5kNKHVWCK2P3T16', // 👈 直接貼上分享連結！
   },
   {
     id: 'banh-canh-ut95',
@@ -95,6 +97,7 @@ export const restaurants: Restaurant[] = [
     review: '砂鍋上桌熱騰騰，湯頭鮮甜；份量偏小，食量大的建議加點。',
     lat: 21.281452, 
     lng: 106.209099,
+    mapsUrl: 'https://maps.app.goo.gl/PSBFkEGSQgoNf8566', // 👈 直接貼上分享連結！
   },
   {
     id: 'pho-thin',
@@ -110,6 +113,7 @@ export const restaurants: Restaurant[] = [
     review: '知名連鎖河粉，品質穩定不踩雷，大骨河粉湯頭超濃。',
     lat: 21.280482, 
     lng: 106.205810,
+    mapsUrl: 'https://maps.app.goo.gl/kWyNFb3oxTNpr4rD6', // 👈 直接貼上分享連結！
   },
   {
     id: 'yokozuna',
@@ -125,6 +129,7 @@ export const restaurants: Restaurant[] = [
     review: '想家時的救星！以定食計價很實惠，單點生食或壽司會比較貴。',
     lat: 21.278921, 
     lng: 106.203946,
+    mapsUrl: 'https://maps.app.goo.gl/W1Y9UPZbAYgjtUQs8', // 👈 直接貼上分享連結！
   },
   {
     id: 'com-nieu-37',
@@ -140,6 +145,7 @@ export const restaurants: Restaurant[] = [
     review: '像在家吃飯的感覺，菜色多樣，建議兩人以上一起點菜分食。',
     lat: 21.284895, 
     lng: 106.206733,
+    mapsUrl: 'https://maps.app.goo.gl/Vs9o4Uzc2iR6nggg9', // 👈 直接貼上分享連結！
   },
   {
     id: 'bo-an-nam',
@@ -155,6 +161,7 @@ export const restaurants: Restaurant[] = [
     review: '鐵板牛柳配炸饅頭是靈魂！建議兩人以上用餐，火鍋點小份就很夠。',
     lat: 21.279999, 
     lng: 106.209388,
+    mapsUrl: 'https://maps.app.goo.gl/DNGUNocTssM8F6fy7', // 👈 直接貼上分享連結！
   },
   {
     id: 'lau-nuong-kinh-bac',
@@ -170,6 +177,7 @@ export const restaurants: Restaurant[] = [
     review: '適合三人以上聚餐。想吃更好的燒烤可以去北寧（500 串燒、Meat Plus）。',
     lat: 21.282961, 
     lng: 106.202039,
+    mapsUrl: 'https://maps.app.goo.gl/JMfZ2ChLUkCr8jsK6', // 👈 直接貼上分享連結！
   },
   {
     id: 'eco-korea',
@@ -185,7 +193,7 @@ export const restaurants: Restaurant[] = [
     review: '吃到飽很適合團體聚餐，起司玉米必點！建議三人以上一起去。',
     lat: 21.282961, 
     lng: 106.202039,
-    mapsUrl: 'https://maps.app.goo.gl/UyZB7dHhJynkpSoQA', // 👈 直接貼上分享連結！
+    mapsUrl: 'https://maps.app.goo.gl/Ae7BqWMKVu76aaZ66', // 👈 直接貼上分享連結！
   },
 
   // ───────── 咖啡甜點・飲料 ─────────
