@@ -63,8 +63,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐', '高CP值'],
     mustOrder: ['蛋包飯'],
     review: '一個人也能吃！還送免費蝦餅，蛋包飯不太泰式但味道很不錯。',
-    lat: 21.28233564137755, 
-    lng: 106.20870762960094,
+    lat: 21.282117, 
+    lng: 106.208235,
   },
   {
     id: 'pho-co',
@@ -78,8 +78,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐', '宵夜', '高CP值'],
     mustOrder: ['河粉', '炒麵', '炒河粉'],
     review: '道地 Local 小吃店，便宜又大碗，懶得想吃什麼就來這。',
-    lat: 21.284576272101454, 
-    lng: 106.20818758373711,
+    lat: 21.284316, 
+    lng: 106.207634,
   },
   {
     id: 'banh-canh-ut95',
@@ -93,8 +93,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐', '高CP值'],
     mustOrder: ['炸魚米苔目'],
     review: '砂鍋上桌熱騰騰，湯頭鮮甜；份量偏小，食量大的建議加點。',
-    lat: 21.28120566041782, 
-    lng: 106.2092223466172,
+    lat: 21.281452, 
+    lng: 106.209099,
   },
   {
     id: 'pho-thin',
@@ -108,8 +108,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐', '宵夜'],
     mustOrder: ['牛肉河粉', '大骨河粉'],
     review: '知名連鎖河粉，品質穩定不踩雷，大骨河粉湯頭超濃。',
-    lat: 21.280671923394927, 
-    lng: 106.20621423335744,
+    lat: 21.280482, 
+    lng: 106.205810,
   },
   {
     id: 'yokozuna',
@@ -123,8 +123,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐'],
     mustOrder: ['玉子燒', '豬排定食', '蕎麥麵', '海鮮茶碗蒸'],
     review: '想家時的救星！以定食計價很實惠，單點生食或壽司會比較貴。',
-    lat: 21.278992371362083, 
-    lng: 106.20502333259817,
+    lat: 21.278921, 
+    lng: 106.203946,
   },
   {
     id: 'com-nieu-37',
@@ -138,8 +138,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐'],
     mustOrder: ['花椰菜炒牛肉', '筍絲炒牛肉', '煎蛋', '番茄豆腐', '蒜蓉空心菜'],
     review: '像在家吃飯的感覺，菜色多樣，建議兩人以上一起點菜分食。',
-    lat: 21.28506012916446, 
-    lng: 106.20769103281103,
+    lat: 21.284895, 
+    lng: 106.206733,
   },
   {
     id: 'bo-an-nam',
@@ -153,8 +153,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐'],
     mustOrder: ['黑胡椒鐵板牛柳（附炸饅頭）', '炸玉米', '炒飯', '牛肉火鍋（小份就夠）'],
     review: '鐵板牛柳配炸饅頭是靈魂！建議兩人以上用餐，火鍋點小份就很夠。',
-    lat: 21.280081549723334, 
-    lng: 106.20975096939604,
+    lat: 21.279999, 
+    lng: 106.209388,
   },
   {
     id: 'lau-nuong-kinh-bac',
@@ -168,8 +168,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐', '宵夜'],
     mustOrder: ['各式烤肉', '法國麵包', '炸肉捲'],
     review: '適合三人以上聚餐。想吃更好的燒烤可以去北寧（500 串燒、Meat Plus）。',
-    lat: 21.283154934248618, 
-    lng: 106.20164868602691,
+    lat: 21.282961, 
+    lng: 106.202039,
   },
   {
     id: 'eco-korea',
@@ -183,8 +183,9 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐', '宵夜'],
     mustOrder: ['石鍋拌飯', '起司玉米', '各式烤肉'],
     review: '吃到飽很適合團體聚餐，起司玉米必點！建議三人以上一起去。',
-    lat: 21.282018121472838, 
-    lng: 106.20120195609803,
+    lat: 21.282961, 
+    lng: 106.202039,
+    mapsUrl: 'https://maps.app.goo.gl/UyZB7dHhJynkpSoQA', // 👈 直接貼上分享連結！
   },
 
   // ───────── 咖啡甜點・飲料 ─────────
