@@ -38,7 +38,7 @@ export type Restaurant = {
 
 export type Coords = { lat: number; lng: number }
 
-export const CATEGORIES = ['全部', '正餐', '咖啡甜點', '宵夜', '高CP值'] as const
+export const CATEGORIES = ['全部', '正餐', '咖啡甜點', '宵夜', '高CP值', '按摩'] as const
 export type CategoryFilter = (typeof CATEGORIES)[number]
 
 // 住宿飯店（地圖上的出發點，不會出現在美食清單中）
@@ -277,6 +277,23 @@ export const restaurants: Restaurant[] = [
     review: '網紅咖啡店, 在地人的最愛, 有戶外及室內區',
     lat: 21.283652, 
     lng: 106.210249,
+    mapsUrl: 'https://maps.app.goo.gl/WmhsCU7tvotjf9Q2A', // 👈 直接貼上分享連結！
+  },
+    // ───────── 按摩 ─────────
+    {
+    id: 'queen_spa',
+    name: 'Queen Healing Spa',
+    nameZh: '網紅咖啡店',
+    emoji: '💆‍♂️',
+    area: '北江・市中心',
+    address: 'Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南',
+    price: '$$$',
+    avgCost: '人均 200K以上',
+    categories: ['按摩'],
+    mustOrder: ['基礎面部護理/全身按摩'],
+    review: '洗頭/按摩/護膚一次到位,櫃台會說中文',
+    lat: 21.283776,  
+    lng: 106.207473,
     mapsUrl: 'https://maps.app.goo.gl/WmhsCU7tvotjf9Q2A', // 👈 直接貼上分享連結！
   },
 ]
