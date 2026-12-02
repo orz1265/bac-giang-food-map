@@ -132,6 +132,54 @@ export const restaurants: Restaurant[] = [
     lng: 106.205810,
     mapsUrl: 'https://maps.app.goo.gl/kWyNFb3oxTNpr4rD6', // 👈 直接貼上分享連結！
   },
+    {
+    id: 'Noi_that',
+    name: 'Nói Thất Cao Cấp Trường Phát',
+    nameZh: '河粉店',
+    emoji: '🍲',
+    area: '北江・飯店周邊',
+    address: 'Bac Giang, 北寧越南',
+    price: '$',
+    avgCost: '人均 40K~80K',
+    categories: ['正餐'],
+    mustOrder: ['牛肉河粉', '牛肉炒飯'],
+    review: '便宜好吃的河粉不踩雷，炒飯粒粒分明。',
+    lat: 21.279979,  
+    lng: 106.209919,
+    mapsUrl: 'https://maps.app.goo.gl/mP21MibwyLYmxGQM8', // 👈 直接貼上分享連結！
+  },
+      {
+    id: 'Pho_ga',
+    name: 'Phở gà Linh Anh',
+    nameZh: '河粉店',
+    emoji: '🍲',
+    area: '北江・北邊',
+    address: '328 Nguyễn Thị Lưu, Bắc Giang, Bắc Ninh, 越南',
+    price: '$',
+    avgCost: '人均 35K~80K',
+    categories: ['正餐'],
+    mustOrder: ['招牌鴨肉河粉'],
+    review: '週末生意興隆，加了「豆芽」香料的越南河粉味道更佳。',
+    lat: 21.283824,   
+    lng: 106.203608,
+    mapsUrl: 'https://maps.app.goo.gl/GDrsT22xQUhmX6xt9', // 👈 直接貼上分享連結！
+  },
+      {
+    id: 'Vietnamese_cuisine',
+    name: 'Cơm Niêu Vị Xưa - Vietnamese cuisine - Trọn vị cơm nhà',
+    nameZh: '越南菜',
+    emoji: '🍲',
+    area: '北江・飯店周圍',
+    address: '382 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh 230000越南',
+    price: '$$',
+    avgCost: '人均 100K~200K',
+    categories: ['正餐'],
+    mustOrder: ['合菜'],
+    review: '適合3~4人合菜，越南家常菜。',
+    lat: 21.277661,    
+    lng: 106.211574,
+    mapsUrl: 'https://maps.app.goo.gl/wdNPhbFtqgb3UoZc6', // 👈 直接貼上分享連結！
+  },
   {
     id: 'yokozuna',
     name: 'Nhà hàng Nhật bản Yokozuna',
@@ -211,6 +259,22 @@ export const restaurants: Restaurant[] = [
     lat: 21.281850, 
     lng: 106.200465,
     mapsUrl: 'https://maps.app.goo.gl/Ae7BqWMKVu76aaZ66', // 👈 直接貼上分享連結！
+  },
+    {
+    id: 'lotte_bacgiang',
+    name: 'LOTTE MART Bắc Giang',
+    nameZh: 'LOTTE超市',
+    emoji: '🛒',
+    area: '北江・市中心',
+    address: 'Lô TM Trung tâm VHTTDV TP, Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南',
+    price: '$$$',
+    avgCost: '人均 300K~400K',
+    categories: ['購物'],
+    mustOrder: ['生活用品', '餅乾零食', '伴手禮'],
+    review: '購買生活用品及各項零食伴手禮的好地方。',
+    lat: 21.278908,  
+    lng: 106.202484,
+    mapsUrl: 'https://maps.app.goo.gl/K6hN7vLLP6Vkjbcg9', // 👈 直接貼上分享連結！
   },
 
   // ───────── 咖啡甜點・飲料 ─────────
