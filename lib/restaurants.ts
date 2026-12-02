@@ -283,7 +283,7 @@ export const restaurants: Restaurant[] = [
     {
     id: 'queen_spa',
     name: 'Queen Healing Spa',
-    nameZh: '網紅咖啡店',
+    nameZh: '越式洗頭',
     emoji: '💆‍♂️',
     area: '北江・市中心',
     address: 'Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南',
@@ -294,7 +294,7 @@ export const restaurants: Restaurant[] = [
     review: '洗頭/按摩/護膚一次到位,櫃台會說中文',
     lat: 21.283776,  
     lng: 106.207473,
-    mapsUrl: 'https://maps.app.goo.gl/WmhsCU7tvotjf9Q2A', // 👈 直接貼上分享連結！
+    mapsUrl: 'https://maps.app.goo.gl/WRHnHoTaDoR7t8EC8', // 👈 直接貼上分享連結！
   },
 ]
 
