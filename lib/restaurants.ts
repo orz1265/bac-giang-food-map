@@ -14,7 +14,7 @@
 // =============================================================
 
 // 分類標籤（一間店可以同時屬於多個分類）
-export type Category = '正餐' | '咖啡甜點' | '宵夜' | '高CP值'
+export type Category = '正餐' | '咖啡甜點' | '高CP值' | '按摩'
 
 // 價位：$ = 人均 ≤ 80K 越南盾、$$ = 80K~200K、$$$ = 200K 以上
 export type Price = '$' | '$$' | '$$$'
@@ -38,7 +38,7 @@ export type Restaurant = {
 
 export type Coords = { lat: number; lng: number }
 
-export const CATEGORIES = ['全部', '正餐', '咖啡甜點', '宵夜', '高CP值', '按摩'] as const
+export const CATEGORIES = ['全部', '正餐', '咖啡甜點', '高CP值', '按摩'] as const
 export type CategoryFilter = (typeof CATEGORIES)[number]
 
 // 住宿飯店（地圖上的出發點，不會出現在美食清單中）
@@ -77,7 +77,7 @@ export const restaurants: Restaurant[] = [
     address: '91 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南', 
     price: '$',
     avgCost: '人均 45K~60K',
-    categories: ['正餐', '宵夜', '高CP值'],
+    categories: ['正餐', '高CP值'],
     mustOrder: ['河粉', '炒麵', '炒河粉'],
     review: '道地 Local 小吃店，便宜又大碗，懶得想吃什麼就來這。',
     lat: 21.284316, 
@@ -109,7 +109,7 @@ export const restaurants: Restaurant[] = [
     address: '39 Thân Cảnh Vân, Bắc Giang, Bắc Ninh, 越南',
     price: '$',
     avgCost: '人均 40K~120K',
-    categories: ['正餐', '宵夜'],
+    categories: ['正餐'],
     mustOrder: ['牛肉河粉', '大骨河粉'],
     review: '知名連鎖河粉，品質穩定不踩雷，大骨河粉湯頭超濃。',
     lat: 21.280482, 
@@ -173,7 +173,7 @@ export const restaurants: Restaurant[] = [
     address: '265 Nguyễn Thị Lưu, Bắc Giang, Bắc Ninh, 越南',
     price: '$$$',
     avgCost: '人均 250K~350K',
-    categories: ['正餐', '宵夜'],
+    categories: ['正餐'],
     mustOrder: ['各式烤肉', '法國麵包', '炸肉捲'],
     review: '適合三人以上聚餐。想吃更好的燒烤可以去北寧（500 串燒、Meat Plus）。',
     lat: 21.282961, 
@@ -189,7 +189,7 @@ export const restaurants: Restaurant[] = [
     address: '211 Nguyễn Thị Lưu, Bắc Giang, Bắc Ninh, 越南',
     price: '$$$',
     avgCost: '人均 300K~400K',
-    categories: ['正餐', '宵夜'],
+    categories: ['正餐'],
     mustOrder: ['石鍋拌飯', '起司玉米', '各式烤肉'],
     review: '吃到飽很適合團體聚餐，起司玉米必點！建議三人以上一起去。',
     lat: 21.281850, 
