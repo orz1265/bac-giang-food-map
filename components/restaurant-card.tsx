@@ -69,7 +69,7 @@ export function RestaurantCard({ restaurant: r, active, onSelect }: RestaurantCa
       </div>
 
       <p className="pointer-events-none mt-3 text-sm leading-relaxed text-foreground/80">
-        <span className="font-medium text-foreground">{'脆友短評：'}</span>
+        <span className="font-medium text-foreground">{'Fii 美食家短評：'}</span>
         {r.review}
       </p>
 
