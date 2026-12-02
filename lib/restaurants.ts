@@ -84,6 +84,22 @@ export const restaurants: Restaurant[] = [
     lng: 106.207634,
     mapsUrl: 'https://maps.app.goo.gl/4S5kNKHVWCK2P3T16', // 👈 直接貼上分享連結！
   },
+    {
+    id: 'Tiem_com',
+    name: 'Tiệm cơm Nhà Mình',
+    nameZh: '在地家常菜',
+    emoji: '🍜',
+    area: '北江・飯店周邊',
+    address: '160-162 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南', 
+    price: '$$',
+    avgCost: '人均 65K~120K',
+    categories: ['正餐', '高CP值'],
+    mustOrder: ['每日例餐','豆漿'],
+    review: '每天更換菜單(三菜一湯)，便宜又大碗，懶得想吃什麼就來這。',
+    lat: 21.282908,  
+    lng: 106.208063,
+    mapsUrl: 'https://maps.app.goo.gl/MzH2yosSZ6MKFJJc8', // 👈 直接貼上分享連結！
+  },
   {
     id: 'banh-canh-ut95',
     name: 'BÁNH CANH CÁ LÓC NIÊU ĐẤT ÚT95',
