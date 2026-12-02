@@ -191,8 +191,8 @@ export const restaurants: Restaurant[] = [
     categories: ['正餐', '宵夜'],
     mustOrder: ['石鍋拌飯', '起司玉米', '各式烤肉'],
     review: '吃到飽很適合團體聚餐，起司玉米必點！建議三人以上一起去。',
-    lat: 21.282961, 
-    lng: 106.202039,
+    lat: 21.281850, 
+    lng: 106.200465,
     mapsUrl: 'https://maps.app.goo.gl/Ae7BqWMKVu76aaZ66', // 👈 直接貼上分享連結！
   },
 
