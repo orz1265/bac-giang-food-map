@@ -64,7 +64,7 @@ export function FoodMapApp() {
       <header className="z-20 flex items-center justify-between gap-3 border-b bg-background/95 px-4 py-3 backdrop-blur lg:col-start-1 lg:px-6 lg:py-5">
         <div className="min-w-0">
           <p className="text-[11px] font-bold tracking-[0.2em] text-primary">BẮC GIANG FOOD MAP</p>
-          <h1 className="truncate text-lg leading-tight font-black lg:text-2xl">{'北江美食地圖'}</h1>
+          <h1 className="truncate text-lg leading-tight font-black lg:text-2xl">{'Fii 北江美食地圖'}</h1>
         </div>
         <button
           type="button"
