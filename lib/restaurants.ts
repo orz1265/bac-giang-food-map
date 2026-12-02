@@ -164,6 +164,38 @@ export const restaurants: Restaurant[] = [
     lng: 106.203608,
     mapsUrl: 'https://maps.app.goo.gl/GDrsT22xQUhmX6xt9', // 👈 直接貼上分享連結！
   },
+        {
+    id: 'Pho_thin',
+    name: 'Phở Thìn Bắc Giang',
+    nameZh: '河粉店',
+    emoji: '🍲',
+    area: '北江・大公園旁',
+    address: '365 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh 越南',
+    price: '$',
+    avgCost: '人均 35K~80K',
+    categories: ['正餐'],
+    mustOrder: ['炒牛肉河粉','湯河粉'],
+    review: 'Fii美食家覺得這家河粉比橘色招牌更好吃，味道濃郁。',
+    lat: 21.278653,    
+    lng: 106.210574,
+    mapsUrl: 'https://maps.app.goo.gl/GsXCpCYAkrqE1vzq6', // 👈 直接貼上分享連結！
+  },
+          {
+    id: '225',
+    name: 'Cơm ngon 225 Hoàng Văn Thụ',
+    nameZh: '排骨飯',
+    emoji: '🍲',
+    area: '北江・飯店東邊',
+    address: '225 Hoàng Văn Thụ, Bắc Giang, Bắc Ninh, 越南',
+    price: '$',
+    avgCost: '人均 35K~80K',
+    categories: ['正餐'],
+    mustOrder: ['越式排骨飯'],
+    review: 'Fii美食家推薦的越式排骨飯。',
+    lat: 21.283316,     
+    lng: 106.211325,
+    mapsUrl: 'https://maps.app.goo.gl/UYwUnZsjX5cPKUUJ7', // 👈 直接貼上分享連結！
+  },
       {
     id: 'Vietnamese_cuisine',
     name: 'Cơm Niêu Vị Xưa - Vietnamese cuisine - Trọn vị cơm nhà',
@@ -179,6 +211,22 @@ export const restaurants: Restaurant[] = [
     lat: 21.277661,    
     lng: 106.211574,
     mapsUrl: 'https://maps.app.goo.gl/wdNPhbFtqgb3UoZc6', // 👈 直接貼上分享連結！
+  },
+        {
+    id: 'Roasted_Chicken',
+    name: 'Gà Lu Quán',
+    nameZh: '烤雞',
+    emoji: '🐔',
+    area: '北江・飯店周圍',
+    address: '238 Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南',
+    price: '$$',
+    avgCost: '人均 80K~200K',
+    categories: ['正餐'],
+    mustOrder: ['烤雞','番茄豆腐'],
+    review: '飯店對面的烤雞店, 有烤雞便當可以外帶',
+    lat: 21.280847,     
+    lng: 106.209453,
+    mapsUrl: 'https://maps.app.goo.gl/zd4BUQxwU1XkNba87', // 👈 直接貼上分享連結！
   },
   {
     id: 'yokozuna',
