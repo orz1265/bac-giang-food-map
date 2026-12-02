@@ -424,6 +424,22 @@ export const restaurants: Restaurant[] = [
     lng: 106.207473,
     mapsUrl: 'https://maps.app.goo.gl/WRHnHoTaDoR7t8EC8', // 👈 直接貼上分享連結！
   },
+      {
+    id: 'Soil',
+    name: 'Soil studio Nails & Spa',
+    nameZh: '美甲&SPA',
+    emoji: '💅',
+    area: '北江・市中心',
+    address: '37 Thân Cảnh Vân, Bắc Giang, Bắc Ninh 260000越南',
+    price: '$$$',
+    avgCost: '人均 200K以上',
+    categories: ['按摩','美甲'],
+    mustOrder: ['美甲','按摩'],
+    review: '手部光療美甲 210K',
+    lat: 21.280665,   
+    lng: 106.205733,
+    mapsUrl: 'https://maps.app.goo.gl/HTjjHqM5Z8fez8Nk7', // 👈 直接貼上分享連結！
+  },
 ]
 
 // 產生 Google 地圖導航連結
