@@ -49,6 +49,7 @@ export const HOTEL = {
   lng: 106.209394,
 }
 
+//🍜、🍲、🍕、🍔、🍣、🍦、🍺、🥐、🌮、🥟、🍰、🍢
 export const restaurants: Restaurant[] = [
   // ───────── 正餐 ─────────
   {
