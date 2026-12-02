@@ -201,8 +201,9 @@ export const restaurants: Restaurant[] = [
     categories: ['咖啡甜點', '正餐', '高CP值'],
     mustOrder: ['椰子咖啡', '優格奶昔', '冰沙', '牛肉河粉', '雞肉河粉'],
     review: '門口有鯉魚池, 喝飲料或吃河粉都可以，一店兩用！',
-    lat: 21.281419669051203, 
-    lng: 106.20862851248945,
+    lat: 21.281347, 
+    lng: 106.208417,
+    mapsUrl: 'https://maps.app.goo.gl/jHKjvQtDN6Fyj12R8', // 👈 直接貼上分享連結！
   },
   {
     id: 'mt-86',
@@ -216,8 +217,10 @@ export const restaurants: Restaurant[] = [
     categories: ['咖啡甜點'],
     mustOrder: ['蜜桃果茶', '椰子咖啡', 'Oreo 冰沙'],
     review: '離飯店很近，飲料比 Limba 更精緻，蜜桃果茶很好喝。',
-    lat: 21.28073264231988, 
-    lng: 106.20776453520693,
+    lat: 21.281347, 
+    lng: 106.208417,
+    mapsUrl: 'https://maps.app.goo.gl/RzREimoRMSfPpiN98', // 👈 直接貼上分享連結！
+
   },
   {
     id: 'dingtea',
@@ -231,8 +234,9 @@ export const restaurants: Restaurant[] = [
     categories: ['咖啡甜點', '高CP值'],
     mustOrder: ['無糖綠茶 + 珍珠仙草'],
     review: '有純茶、可無糖！加珍珠仙草味道超正宗，台灣胃的解藥。',
-    lat: 21.280755209709678, 
-    lng: 106.20648005479534,
+    lat: 21.280538, 
+    lng: 106.206363,
+    mapsUrl: 'https://maps.app.goo.gl/mw8Q5xpqZLB2AFZu5', // 👈 直接貼上分享連結！
   },
   {
     id: 'la-tra',
@@ -246,8 +250,25 @@ export const restaurants: Restaurant[] = [
     categories: ['咖啡甜點'],
     mustOrder: ['奶茶（加小芋圓配料）'],
     review: '沒有純茶，主打奶茶、水果茶和冰滴茶，配料像小芋圓很特別。',
-    lat: 21.2850968411788, 
-    lng: 106.21078606959138,
+    lat: 21.285003, 
+    lng: 106.210075,
+    mapsUrl: 'https://maps.app.goo.gl/FFfx5pcrPMc6VLg9A', // 👈 直接貼上分享連結！
+  },
+  {
+    id: 'dallas_coffe',
+    name: 'Đallas coffe',
+    nameZh: '網紅咖啡店',
+    emoji: '🥤',
+    area: '北江・市中心',
+    address: '18 Chu Danh Tể, Bắc Giang, Bắc Ninh, 越南',
+    price: '$',
+    avgCost: '人均 45K~60K',
+    categories: ['咖啡甜點'],
+    mustOrder: ['咖啡甜點'],
+    review: '網紅咖啡店, 在地人的最愛, 有戶外及室內區',
+    lat: 21.283652, 
+    lng: 106.210249,
+    mapsUrl: 'https://maps.app.goo.gl/WmhsCU7tvotjf9Q2A', // 👈 直接貼上分享連結！
   },
 ]
 
