@@ -181,6 +181,22 @@ export const restaurants: Restaurant[] = [
     mapsUrl: 'https://maps.app.goo.gl/GsXCpCYAkrqE1vzq6', // 👈 直接貼上分享連結！
   },
           {
+    id: 'Bun_cha',
+    name: 'Bún chả Kính Nhàn - Dĩnh Kế',
+    nameZh: '河粉店',
+    emoji: '🍲',
+    area: '北江・醫院附近',
+    address: '876 Lê Lợi, Bắc Giang, Bắc Ninh, 越南',
+    price: '$',
+    avgCost: '人均 35K~80K',
+    categories: ['正餐','河粉'],
+    mustOrder: ['烤肉河粉'],
+    review: '現烤的一盤，還可以沾一碗酸辣醬👍，營業到AM10:30。',
+    lat: 21.280597,     
+    lng: 106.215107,
+    mapsUrl: 'https://maps.app.goo.gl/ziBxuarYb2nV8XG76', // 👈 直接貼上分享連結！
+  },
+          {
     id: '225',
     name: 'Cơm ngon 225 Hoàng Văn Thụ',
     nameZh: '排骨飯',
@@ -239,7 +255,7 @@ export const restaurants: Restaurant[] = [
     avgCost: '人均 150K~250K',
     categories: ['正餐'],
     mustOrder: ['玉子燒', '豬排定食', '蕎麥麵', '海鮮茶碗蒸'],
-    review: '想家時的救星！以定食計價很實惠，單點生食或壽司會比較貴。',
+    review: '想家時的救星！以定食計價很實惠，單點生食或壽司會比較貴，FII同仁分享此家為特約商店可打9折。',
     lat: 21.278921, 
     lng: 106.203946,
     mapsUrl: 'https://maps.app.goo.gl/W1Y9UPZbAYgjtUQs8', // 👈 直接貼上分享連結！
