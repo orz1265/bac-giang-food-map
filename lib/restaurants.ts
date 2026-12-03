@@ -14,7 +14,7 @@
 // =============================================================
 
 // 分類標籤（一間店可以同時屬於多個分類）
-export type Category = '正餐' | '咖啡甜點' | '高CP值' | '按摩'
+export type Category = '正餐' | '咖啡甜點' | '高CP值' | '生活機能'
 
 // 價位：$ = 人均 ≤ 80K 越南盾、$$ = 80K~200K、$$$ = 200K 以上
 export type Price = '$' | '$$' | '$$$'
@@ -38,7 +38,7 @@ export type Restaurant = {
 
 export type Coords = { lat: number; lng: number }
 
-export const CATEGORIES = ['全部', '正餐', '咖啡甜點', '高CP值', '按摩'] as const
+export const CATEGORIES = ['全部', '正餐', '咖啡甜點', '高CP值', '生活機能'] as const
 export type CategoryFilter = (typeof CATEGORIES)[number]
 
 // 住宿飯店（地圖上的出發點，不會出現在美食清單中）
@@ -423,7 +423,7 @@ export const restaurants: Restaurant[] = [
     lng: 106.210249,
     mapsUrl: 'https://maps.app.goo.gl/WmhsCU7tvotjf9Q2A', // 👈 直接貼上分享連結！
   },
-    // ───────── 按摩 ─────────
+    // ───────── 生活機能 ─────────
     {
     id: 'queen_spa',
     name: 'Queen Healing Spa',
@@ -433,7 +433,7 @@ export const restaurants: Restaurant[] = [
     address: 'Nguyễn Thị Minh Khai, Bắc Giang, Bắc Ninh, 越南',
     price: '$$$',
     avgCost: '人均 200K以上',
-    categories: ['按摩'],
+    categories: ['生活機能'],
     mustOrder: ['基礎面部護理/全身按摩'],
     review: '洗頭/按摩/護膚一次到位,櫃台會說中文',
     lat: 21.283776,  
@@ -449,12 +449,44 @@ export const restaurants: Restaurant[] = [
     address: '37 Thân Cảnh Vân, Bắc Giang, Bắc Ninh 260000越南',
     price: '$$$',
     avgCost: '人均 200K以上',
-    categories: ['按摩','美甲'],
+    categories: ['生活機能','美甲'],
     mustOrder: ['美甲','按摩'],
     review: '手部光療美甲 210K',
     lat: 21.280665,   
     lng: 106.205733,
     mapsUrl: 'https://maps.app.goo.gl/HTjjHqM5Z8fez8Nk7', // 👈 直接貼上分享連結！
+  },
+        {
+    id: 'Med.Nha',
+    name: 'Nhà thuốc Ngọc Đông Số 11',
+    nameZh: '藥局',
+    emoji: '💊',
+    area: '北江・飯店周圍',
+    address: '794 Lê Lợi, Bắc Giang, Bắc Ninh, 越南',
+    price: '$$$',
+    avgCost: '人均 100K以上',
+    categories: ['生活機能','藥局'],
+    mustOrder: ['感冒藥','腸胃藥'],
+    review: '此間藥局售價較為合理且品類眾多,如有推保健食品可拒絕',
+    lat: 21.277803,    
+    lng: 106.211515,
+    mapsUrl: 'https://maps.app.goo.gl/u88914wvwyLST68r7', // 👈 直接貼上分享連結！
+  },
+          {
+    id: 'Med.Pharmacity',
+    name: 'Nhà thuốc Pharmacity',
+    nameZh: '藥局',
+    emoji: '💊',
+    area: '北江・飯店周圍',
+    address: '135 Hoàng Văn Thụ, Phường, Bắc Giang, Bắc Ninh 26107越南',
+    price: '$$$',
+    avgCost: '人均 100K以上',
+    categories: ['生活機能','藥局'],
+    mustOrder: ['感冒藥','腸胃藥'],
+    review: '連鎖藥局種類較多價格比另一間高一點,如有推保健食品可拒絕',
+    lat: 21.277166,     
+    lng: 106.200349,
+    mapsUrl: 'https://maps.app.goo.gl/AeA38pxSFzQ9m4JZ8', // 👈 直接貼上分享連結！
   },
 ]
 
